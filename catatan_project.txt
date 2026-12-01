@@ -1,0 +1,11 @@
+PROJECT: daily automation report
+Masalah: melihat harga mata uang dolar ke rupiah tiap hari repot, buat aja laporan harian
+Yang saya buat: melaporkan harga mata uang dolar ke rupiah lalu mengirim insight ke Telegram
+Cara kerja: ambil data dari API lalu data diolah menggunakan pandas dan csv dan dikirim ke Gemini untuk mendapatkan insight lalu disimpan di SQLite. hasil olahannya dikirim ke Telegram. diautomatisasi setiap jam 8 malam menggunakan task scheduler
+Hasil dan keterbatasan: Harga kurs di Telegram dan di API ada sedikit berbeda karena adanya update data secara berkala di API
+
+PROJECT: job filter bot
+Masalah: membantu mencari job yang sesuai secara manual itu lama 
+Yang saya buat: memfilter job dan dinilai seberapa cocok dengan profil saya
+Cara kerja: ambil data dari API, nah datanya yang diambil itu title, lokasi. lalu saya juga perlu deskripsinya juga buat dimasukan bersama dengan profilnya tapi deskripsinya dibersihkan dulu dari htmlnya sebelum dikirim ke Gemini bersama dengan profil saya, nah Gemini ini membantu menilai jobnya seberapa sesuai sih dengan profilnya dan dikirim ke Telegram. nah klo misal memberi prompt deskripsi kepanjangan bisa menghabiskan limit prompt nah itu saya juga membuat cache yang mana menyimpan idnya supaya data yang pernah di prompt tidak di prompt terus supaya tidak menghabiskan limitnya
+Hasil dan keterbatasan: sumber terbatas hanya menggunakan sumber remotive dan tidak bisa menggunakan sumber seperti jobstreet karena API tidak publik. skornya masih tidak teruji karena skor hanya 1-4
