@@ -1,0 +1,20 @@
+from baca_catatan import baca_potongan
+from dotenv import load_dotenv
+import os
+from google import genai
+
+semua = baca_potongan("catatan_project.txt")
+for i, m in enumerate(semua):
+    print(i, len(m))
+
+load_dotenv()
+API = os.getenv("GEMINI_API_KEY")
+client = genai.Client(api_key=API)
+
+hasil = client.models.embed_content(
+    model="gemini-embedding-001",
+    contents = semua
+)
+for i, e in enumerate(hasil.embeddings):
+    print(i, len(e.values))
+
