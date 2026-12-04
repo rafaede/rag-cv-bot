@@ -17,4 +17,13 @@ hasil = client.models.embed_content(
 )
 for i, e in enumerate(hasil.embeddings):
     print(i, len(e.values))
+def kemiripan(a, b):
+    total = 0
 
+    for p, q in zip(a,b):
+        total += p * q
+    return total
+
+a = hasil.embeddings[0].values
+b = hasil.embeddings[1].values
+print(kemiripan(a,b))
