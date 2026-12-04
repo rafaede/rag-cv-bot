@@ -35,8 +35,11 @@ hasil_q = client.models.embed_content(
 )
 q = hasil_q.embeddings[0].values
 
-skor = []
-for a in hasil.embeddings:
-    nilai_kemiripan = kemiripan(q, a.values)
-    skor.append(nilai_kemiripan)
-print(skor.index(max(skor)))
+def cari_terbaik(q, embeddings):
+    skor = []
+    for a in embeddings:
+        nilai_kemiripan = kemiripan(q, a.values)
+        skor.append(nilai_kemiripan)
+    return skor.index(max(skor))
+
+print(cari_terbaik(q, hasil.embeddings))
