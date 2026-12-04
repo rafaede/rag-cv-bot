@@ -27,3 +27,16 @@ def kemiripan(a, b):
 a = hasil.embeddings[0].values
 b = hasil.embeddings[1].values
 print(kemiripan(a,b))
+
+pertanyaan = "Projek mana yang menilai lowongan kerja?"
+hasil_q = client.models.embed_content(
+    model="gemini-embedding-001",
+    contents = pertanyaan
+)
+q = hasil_q.embeddings[0].values
+
+skor = []
+for a in hasil.embeddings:
+    nilai_kemiripan = kemiripan(q, a.values)
+    skor.append(nilai_kemiripan)
+print(skor.index(max(skor)))
