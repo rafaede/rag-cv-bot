@@ -46,3 +46,15 @@ print(cari_terbaik(q, hasil.embeddings))
 idx = cari_terbaik(q, hasil.embeddings)
 teks_terbaik = semua[idx]
 print(teks_terbaik[:50])
+
+prompt = f"""Jawab pertanyaan hanya berdasarkan konteks di bawah
+        Konteks: {teks_terbaik}
+        Pertanyaan: {pertanyaan}
+        """
+print(len(prompt))
+
+jawaban = client.models.generate_content(
+    model="gemini-3.5-flash",
+    contents = prompt
+)
+print(jawaban.text)
