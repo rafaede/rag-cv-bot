@@ -28,7 +28,7 @@ a = hasil.embeddings[0].values
 b = hasil.embeddings[1].values
 print(kemiripan(a,b))
 
-pertanyaan = "Projek mana yang menilai lowongan kerja?"
+pertanyaan = input("Tanya: ")
 hasil_q = client.models.embed_content(
     model="gemini-embedding-001",
     contents = pertanyaan
