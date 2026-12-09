@@ -2,8 +2,12 @@ from baca_catatan import baca_potongan
 from dotenv import load_dotenv
 import os
 from google import genai
+from baca_cv import baca_cv
 
 semua = baca_potongan("catatan_project.txt")
+potongan_cv = baca_cv("cv.txt")
+semua = semua + potongan_cv
+print(len(semua))
 for i, m in enumerate(semua):
     print(i, len(m))
 
