@@ -32,13 +32,6 @@ a = hasil.embeddings[0].values
 b = hasil.embeddings[1].values
 print(kemiripan(a,b))
 
-pertanyaan = input("Tanya: ")
-hasil_q = client.models.embed_content(
-    model="gemini-embedding-001",
-    contents = pertanyaan
-)
-q = hasil_q.embeddings[0].values
-
 def cari_terbaik(q, embeddings):
     skor = []
     for a in embeddings:
@@ -46,19 +39,31 @@ def cari_terbaik(q, embeddings):
         skor.append(nilai_kemiripan)
     return skor.index(max(skor))
 
-print(cari_terbaik(q, hasil.embeddings))
-idx = cari_terbaik(q, hasil.embeddings)
-teks_terbaik = semua[idx]
-print(teks_terbaik[:50])
+while True:   
+    pertanyaan = input("Tanya: ")
+    
+    if pertanyaan == "keluar":
+        break
+    
+    hasil_q = client.models.embed_content(
+        model="gemini-embedding-001",
+        contents = pertanyaan
+    )
+    q = hasil_q.embeddings[0].values
 
-prompt = f"""Jawab pertanyaan hanya berdasarkan konteks di bawah
-        Konteks: {teks_terbaik}
-        Pertanyaan: {pertanyaan}
-        """
-print(len(prompt))
+    print(cari_terbaik(q, hasil.embeddings))
+    idx = cari_terbaik(q, hasil.embeddings)
+    teks_terbaik = semua[idx]
+    print(teks_terbaik[:50])
 
-jawaban = client.models.generate_content(
-    model="gemini-3.5-flash",
-    contents = prompt
-)
-print(jawaban.text)
+    prompt = f"""Jawab pertanyaan hanya berdasarkan konteks di bawah
+            Konteks: {teks_terbaik}
+            Pertanyaan: {pertanyaan}
+            """
+    print(len(prompt))
+
+    jawaban = client.models.generate_content(
+        model="gemini-3.5-flash",
+        contents = prompt
+    )
+    print(jawaban.text)
