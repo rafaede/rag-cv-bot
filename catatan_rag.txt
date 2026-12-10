@@ -1,0 +1,3 @@
+- informasi yang ditanyakan akan dijawab sesuai informasi yang tersedia
+- Kalau pertanyaannya terlalu pendek atau umum, potongan yang kepilih bisa salah (sering potongan header), jadi Gemini dapat konteks yang nggak tepat.
+- kalau pertanyaan tidak memiliki jawaban di tempat informasi maka tertulis tidak ada informasi
