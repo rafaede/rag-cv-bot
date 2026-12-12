@@ -1,3 +1,6 @@
 .env
 __pycache__/
 .venv/
+cv.txt
+cek_env.py
+cek_gemini.py
