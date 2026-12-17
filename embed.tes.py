@@ -38,6 +38,13 @@ def cari_terbaik(q, embeddings):
         nilai_kemiripan = kemiripan(q, a.values)
         skor.append(nilai_kemiripan)
     return skor.index(max(skor))
+def cari_top3(q, embeddings):
+    skor = []
+    for a in embeddings:
+        nilai_kemiripan = kemiripan(q, a.values)
+        skor.append(nilai_kemiripan)
+    urut = sorted(range(len(skor)), key = lambda i:skor[i], reverse=True)
+    return urut[:3]
 
 while True:   
     pertanyaan = input("Tanya: ")
@@ -50,10 +57,15 @@ while True:
         contents = pertanyaan
     )
     q = hasil_q.embeddings[0].values
-
-    print(cari_terbaik(q, hasil.embeddings))
-    idx = cari_terbaik(q, hasil.embeddings)
-    teks_terbaik = semua[idx]
+    
+    print(cari_top3(q, hasil.embeddings))
+    idx = cari_top3(q, hasil.embeddings)
+    temp = []
+    for n in idx:
+        
+        temp.append(semua[n])
+    
+    teks_terbaik = "\n\n".join(temp)
     print(teks_terbaik[:50])
 
     prompt = f"""Jawab pertanyaan hanya berdasarkan konteks di bawah
