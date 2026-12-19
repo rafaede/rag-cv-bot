@@ -8,4 +8,4 @@ A small command-line tool that answers questions about my CV and project notes u
 Note: cv.txt is not included in this repo. Create your own before running.
 
 ## Limitations
-- Short or general questions can pick the wrong chunk, which can lead to less accurate answers.
+- Three chunks can miss the correct chunk for some questions.
